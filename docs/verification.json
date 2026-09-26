@@ -1,0 +1,43 @@
+{
+  "scope": "Anonymous main-method source package; baseline suite excluded by request",
+  "algorithm_files_modified_for_packaging": false,
+  "byte_identical_source_files": 99,
+  "python_syntax_files_checked": 81,
+  "shell_syntax_files_checked": 11,
+  "documentation_bash_blocks_checked": 11,
+  "documentation_cli_commands_checked": 13,
+  "unit_tests": {
+    "command": "python -m pytest -q tests -p no:cacheprovider",
+    "passed": 214,
+    "failed": 0,
+    "warnings": 1,
+    "warning_description": "A synthetic ranking-test fixture copies a tensor using torch.tensor; no test failed.",
+    "device": "cpu",
+    "network_for_model_loading": "disabled"
+  },
+  "verification_environment": {
+    "python": "3.12.14",
+    "torch": "2.14.0",
+    "transformers": "4.56.2",
+    "peft": "0.17.1",
+    "accelerate": "1.15.0",
+    "datasets": "3.6.0",
+    "numpy": "2.5.3",
+    "matplotlib": "3.11.2",
+    "pytest": "8.4.2"
+  },
+  "personal_path_and_common_credential_pattern_scan": "passed",
+  "framework": {
+    "path": "assets/framework.png",
+    "dimensions": [3000, 1204],
+    "source": "Current manuscript framework, matching the manuscript top crop",
+    "visual_review": "completed"
+  },
+  "gpu_training_or_full_model_inference": "not_run",
+  "limitations": [
+    "The CPU verification environment is not an exact historical GPU run environment.",
+    "Datasets, model weights, adapters and empirical results are not bundled.",
+    "Pattern scanning is not a guarantee against every possible identifying detail.",
+    "A public redistribution license has not been selected."
+  ]
+}

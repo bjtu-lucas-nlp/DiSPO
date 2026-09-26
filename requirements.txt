@@ -1,0 +1,11 @@
+torch>=2.4
+transformers>=4.46,<4.57
+datasets>=3.0,<4.1
+peft>=0.13,<0.18
+accelerate>=1.0,<2
+bitsandbytes>=0.44
+fire>=0.7
+matplotlib>=3.8
+wandb>=0.18
+pytest>=8
+numpy>=1.26,<3

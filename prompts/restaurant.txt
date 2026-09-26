@@ -1,0 +1,15 @@
+This user has visited [HistoryHere] before. Please predict the next restaurant this user will visit. Choose the answer from the following 20 restaurant names: [CansHere]. Answer:
+This user has previously dined at [HistoryHere]. Given the following 10 restaurant options: [CansHere], recommend one restaurant for this user to visit next. The restaurant you recommend is:
+The dining history of this user is: [HistoryHere]. Recommend the next restaurant for this user to visit from the following set of restaurant names: [CansHere]. The recommendation should contain one restaurant name only. Recommendation:
+Based on the user’s previous visits to [HistoryHere], which restaurant from the options [CansHere] do you think they will visit next? Answer:
+The user has recently visited [HistoryHere]. Can you predict the next restaurant they will go to from the provided options [CansHere]? Answer:
+After dining at [HistoryHere], which restaurant do you think the user will choose next from the given options [CansHere]? Answer:
+Having previously visited [HistoryHere], which restaurant from the list [CansHere] do you anticipate the user will visit next? Answer:
+Can you predict the next restaurant this user will visit based on their previous choices [HistoryHere]? Choose the answer from the provided options: [CansHere]. Answer:
+The user's restaurant visit history includes [HistoryHere]. Now, which restaurant do you expect them to visit next? Select the answer from the given options: [CansHere]. Answer:
+Given that the user has already visited [HistoryHere], which restaurant would you recommend this person to visit next from the available choices [CansHere]? Answer:
+After dining at [HistoryHere], the user is presented with the following restaurant options [CansHere]. Can you predict their next dining choice? Answer:
+The user's past dining visits include [HistoryHere]. Please suggest the next restaurant this person is likely to visit from the provided options: [CansHere]. Answer:
+Given the previous dining history [HistoryHere], which restaurant do you anticipate the user will visit next? Select the answer from the available options: [CansHere]. Answer:
+The user has recently visited [HistoryHere]. Now, which restaurant from the provided options [CansHere] do you predict this person will visit next? Answer:
+Based on the user's previous restaurant visits [HistoryHere], which restaurant would be the most likely next choice from the given options [CansHere]? Answer:

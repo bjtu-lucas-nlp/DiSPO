@@ -1,12 +1,12 @@
-# DeHall-SDPO
+# DiSPO
 
-### Preference Optimization Is Not Enough: Harnessing Catalog Support for Generative Recommendation
+### Better Rankings, Invalid Recommendations: Rethinking Preference Optimization for Generative Recommendation
 
-Anonymous research code for **DeHall-SDPO**, a dehallucination-oriented extension of Softmax-DPO for candidate-conditioned, text-generating recommendation.
+Research code for **DiSPO**, a hallucination-oriented extension of Softmax-DPO for candidate-conditioned, text-generating recommendation.
 
-![DeHall-SDPO framework: preference learning, sequence- and prefix-level support control, and unmasked evaluation](assets/framework.png)
+![DiSPO framework: preference learning, sequence- and prefix-level support control, and unmasked evaluation](assets/framework.png)
 
-**Learn preferences and preserve valid-generation support.** Relative preference objectives can improve chosen-versus-rejected margins without preserving the probability of valid item sequences. DeHall-SDPO combines the S-DPO objective with:
+**Learn preferences and preserve valid-generation support.** Relative preference objectives can improve chosen-versus-rejected margins without preserving the probability of valid item sequences. DiSPO combines the S-DPO objective with:
 
 1. **Full-slate preference ranking (LPR):** rank the chosen item against every real displayed candidate using raw, EOS-inclusive policy log probabilities.
 2. **Dual slate-mass control:** regulate the total probability of complete slate-item sequences with an SFT-calibrated budget and an adaptive multiplier.
@@ -43,7 +43,7 @@ Run commands from the repository root. Training and model-based evaluation requi
 
 The main experimental backbone is **Mistral-7B-Instruct-v0.3**. Supply a local pretrained-model directory including its tokenizer. This source release contains neither pretrained weights, trained adapters, nor recommendation interaction data.
 
-The legacy data interface supports **MovieLens, Yelp, Amazon Book, Amazon Movie, and Amazon CD**. It freezes prompts, candidate order, preference-negative pools, splits, and a catalog into a shared artifact used by SFT, DPO, S-DPO, and DeHall-SDPO.
+The legacy data interface supports **MovieLens, Yelp, Amazon Book, Amazon Movie, and Amazon CD**. It freezes prompts, candidate order, preference-negative pools, splits, and a catalog into a shared artifact used by SFT, DPO, S-DPO, and DiSPO.
 
 See [data layout and schemas](docs/DATA.md) before running the [complete command guide](docs/COMMANDS.md). Existing frozen artifacts can be reused without re-materializing them.
 
@@ -57,7 +57,7 @@ Follow [docs/COMMANDS.md](docs/COMMANDS.md) in order:
 2. Train completion-only SFT.
 3. Train DPO with **K=1** and S-DPO with **K=3** from the same SFT adapter.
 4. Score the SFT validation slate and calibrate its mass budget.
-5. Train DeHall-SDPO or a component ablation through `commands/20_train_v2.sh`.
+5. Train DiSPO or a component ablation through `commands/20_train_v2.sh`.
 6. Evaluate candidate ranking and unmasked generation through `inference.py`.
 
 The guide provides explicit paths and parameters; it does not rely on the legacy wrappers' original parent-directory layout. The original wrappers remain available for compatibility. The separate v2 implementation retains the original SFT/DPO/S-DPO code path.
@@ -67,7 +67,7 @@ The guide provides explicit paths and parameters; it does not rely on the legacy
 | SFT | Chosen response only | Completion-only likelihood |
 | DPO | One frozen negative | None |
 | S-DPO | Three frozen negatives | None |
-| DeHall-SDPO v2 | Three frozen negatives | Full-slate LPR, dual mass, on-policy prefix |
+| DiSPO v2 | Three frozen negatives | Full-slate LPR, dual mass, on-policy prefix |
 
 The preference-negative count is **not** the slate size. In particular, an artifact with a three-item negative pool still retains its full 19/20-item candidate slate for v2 ranking and mass control. Capacity-padding slots are excluded from every objective and metric.
 
